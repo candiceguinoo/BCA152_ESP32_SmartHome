@@ -35,7 +35,7 @@
 - [References and Acknowledgments](#references-and-acknowledgments)
 
 ---
-## 📌 Project Overview
+## Project Overview
 
 This project demonstrates a distributed smart home system using BLE Mesh communication. Instead of relying on a single ESP32 to handle every operation, the system separates its functions into three nodes:
 
@@ -49,7 +49,7 @@ The system uses **BLE Mesh** for communication between the ESP32 nodes, while **
 
 ---
 
-## ✨ Features
+## Features
 
 - **Automatic Lighting Control** – Detects dark and bright conditions using an LDR sensor.
 - **Manual Web Control** – Allows users to turn the connected load ON or OFF through a webpage.
@@ -61,7 +61,7 @@ The system uses **BLE Mesh** for communication between the ESP32 nodes, while **
 
 ---
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 This project demonstrates the following concepts:
 
@@ -77,7 +77,7 @@ This project demonstrates the following concepts:
 - Persistent storage of BLE Mesh configuration.
 
 ---
-## 🏗️ System Architecture
+## System Architecture
 
 The system consists of three ESP32 nodes: Gateway, Switch, and Light Sensor. The Gateway provides manual control through a web interface using Wi-Fi, while the Light Sensor sends detected light states through BLE Mesh. The Switch receives relevant messages and controls the relay connected to the load.
 
@@ -110,7 +110,7 @@ flowchart TD
 - **Switch:** Receives relevant BLE Mesh messages and controls the relay through GPIO 4.
 - **Relay:** Turns the connected load ON or OFF based on the Switch node's control signal.
 ---
-## 📡 BLE Mesh Architecture
+## BLE Mesh Architecture
 
 The project uses **Bluetooth Low Energy (BLE) Mesh** to allow the three ESP32 nodes to communicate wirelessly within a shared mesh network.
 
@@ -140,7 +140,7 @@ Each ESP32 node is assigned a unique BLE Mesh Primary Address during provisionin
 
 > **Note:** These addresses represent the current provisioning setup. They may change if the BLE Mesh network is recreated or the nodes are provisioned again.
 
-### 📱 Provisioned Nodes in nRF Mesh
+### Provisioned Nodes in nRF Mesh
 
 <img width="1080" height="2214" alt="94f2454f-6bed-4e79-a324-3a514257e64e" src="https://github.com/user-attachments/assets/970f913c-4d27-4ffb-bd0e-d551e7e4025b" />
 
@@ -187,7 +187,7 @@ The following table summarizes the communication between the nodes and the relay
 > **Note:** The Switch node processes the received messages and controls the relay locally through GPIO 4.
 
 ---
-## 🔧 Hardware and Components
+## Hardware and Components
 
 <img width="2000" height="1414" alt="LED 1 (pink) (12)" src="https://github.com/user-attachments/assets/87472df6-554c-4589-8caa-4edbb11e0f2e" />
 
@@ -206,7 +206,7 @@ All components are real hardware. Nothing is simulated.
 > **Note:** The Gateway, Switch, and Light Sensor are separate ESP32 nodes that communicate through BLE Mesh.
 
 ---
-## 🔌 Pin Configuration
+## Pin Configuration
 
 <img width="2000" height="1414" alt="LED 1 (pink) (14)" src="https://github.com/user-attachments/assets/b3276e8a-307b-49fb-b97d-7b4ab2c965a5" />
 
@@ -234,7 +234,7 @@ All components are real hardware. Nothing is simulated.
 > - The Gateway does not require additional sensor or relay connections for its current web-control function.
 
 ---
-## ⚙️ How the System Works
+## How the System Works
 
 ### 1. Automatic Lighting Control
 
@@ -263,7 +263,7 @@ All components are real hardware. Nothing is simulated.
 6. The Gateway sends the corresponding Generic OnOff command to the BLE Mesh network.
 7. The Switch receives the command and changes the relay state.
 
-### 🌐 Gateway Web Interface
+### Gateway Web Interface
 
 The Gateway provides a web interface that allows users to manually turn the connected light ON or OFF. The webpage can be accessed using a computer or cellphone connected to the same Wi-Fi network.
 
@@ -286,7 +286,7 @@ http://192.168.172.77
 > - The BLE Mesh communication between the ESP32 nodes does not depend on this Wi-Fi connection.
 
 ---
-## 📂 Repository Structure
+## Repository Structure
 
 The project is organized into separate directories for each ESP32 node to make the code easier to manage and maintain.
 
@@ -385,7 +385,7 @@ BCA152_ESP32_SmartHome/
 - **`common/`** – Contains shared BLE Mesh-related code used by the different nodes.
 - **`README.md`** – Contains the project documentation and instructions.
 
-## 🛠️ Development Environment
+## Development Environment
 
 The project uses the following development tools:
 
@@ -410,7 +410,7 @@ Make sure the following tools are installed before starting the project:
 | ESP-IDF Toolchain | Must be installed and configured through PlatformIO.
 
 ---
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the Repository
 
@@ -513,7 +513,7 @@ The Serial Monitor can be used to check:
 - BLE Mesh messages
 
 ---
-## 🔧 BLE Mesh Provisioning and Configuration
+## BLE Mesh Provisioning and Configuration
 
 The three ESP32 nodes were provisioned and configured using the **nRF Mesh mobile application** to enable communication within the same BLE Mesh network.
 
@@ -553,7 +553,7 @@ The following tests were performed to check whether each ESP32 node and the syst
 | ESP32 restarts | Saved BLE Mesh provisioning information is restored. |
 
 ---
-## ✅ Functional Verification
+## Functional Verification
 
 The system was tested as a whole to verify that the three ESP32 nodes work together as intended.
 
@@ -566,7 +566,7 @@ The system was tested as a whole to verify that the three ESP32 nodes work toget
 | Configuration Restoration | The nodes restored their saved BLE Mesh configuration after restarting. |
 
 ---
-## 💡 Engineering Decisions
+## Engineering Decisions
 
 | Design Decision | Reason |
 |---|---|
@@ -577,7 +577,7 @@ The system was tested as a whole to verify that the three ESP32 nodes work toget
 | **Wi-Fi Environment Variables** | Keeps Wi-Fi credentials out of the source code and public repository. |
 | **Active-LOW Relay Logic** | The firmware accounts for the relay's LOW signal for ON and HIGH signal for OFF. |
 
-## ⚠️ Limitations
+## Limitations
 
 | Limitation | Description |
 |---|---|
@@ -589,7 +589,7 @@ The system was tested as a whole to verify that the three ESP32 nodes work toget
 | **Light Detection** | Automatic lighting control depends on the LDR module's digital output and configured detection level. |
 
 ---
-## 🔮 Future Improvements
+## Future Improvements
 
 The system can be further improved through the following enhancements:
 
@@ -603,7 +603,7 @@ The system can be further improved through the following enhancements:
 | **Long-Term Testing** | Conduct more extended testing, including repeated restarts and power cycles, to evaluate system reliability. |
 
 ---
-## 📚 References and Acknowledgments
+## References and Acknowledgments
 
 ### References
 - [ESP-IDF Documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/)
