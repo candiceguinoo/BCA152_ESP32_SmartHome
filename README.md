@@ -57,16 +57,14 @@ This project demonstrates the following concepts:
 ---
 ## System Architecture
 
-The system consists of three ESP32 nodes: Gateway, Switch, and Light Sensor. The Gateway provides manual control through a web interface using Wi-Fi, while the Light Sensor sends detected light states through BLE Mesh. The Switch receives relevant messages and controls the relay connected to the load.
+The following diagram illustrates the overall architecture of the ESP32 Smart Home BLE Mesh System, showing the communication between the Gateway, Light Sensor, Switch, and connected load.
 
 ```mermaid
-flowchart TD
+flowchart LR
     U["User (Laptop / Cellphone)"]
     W["Wi-Fi Network"]
     G["Gateway ESP32"]
-
     M(("BLE Mesh Network<br/>All Nodes: 0xFFFF"))
-
     L["Light Sensor ESP32"]
     S["Switch ESP32"]
     R["Relay Module"]
@@ -120,10 +118,8 @@ Each ESP32 node is assigned a unique BLE Mesh Primary Address during provisionin
 
 ### Provisioned Nodes in nRF Mesh
 
-<img width="1080" height="2214" alt="94f2454f-6bed-4e79-a324-3a514257e64e" src="https://github.com/user-attachments/assets/970f913c-4d27-4ffb-bd0e-d551e7e4025b" />
-
 <p align="center">
-  <img src="images/ble-mesh-network.png" width="500" alt="Provisioned ESP32 nodes in nRF Mesh">
+  <img width="350" alt="Provisioned ESP32 nodes in nRF Mesh" src="https://github.com/user-attachments/assets/970f913c-4d27-4ffb-bd0e-d551e7e4025b" />
 </p>
 
 ### 3. BLE Mesh Models
@@ -167,7 +163,15 @@ The following table summarizes the communication between the nodes and the relay
 ---
 ## Hardware and Components
 
-<img width="2000" height="1414" alt="LED 1 (pink) (12)" src="https://github.com/user-attachments/assets/87472df6-554c-4589-8caa-4edbb11e0f2e" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/87472df6-554c-4589-8caa-4edbb11e0f2e"
+    width="700"
+    alt="Hardware and Components"
+  />
+  <br>
+  <em>Hardware components used to build the ESP32 Smart Home BLE Mesh System.</em>
+</p>
 
 All components are real hardware. Nothing is simulated.
 
@@ -186,9 +190,17 @@ All components are real hardware. Nothing is simulated.
 ---
 ## Pin Configuration
 
-<img width="2000" height="1414" alt="LED 1 (pink) (14)" src="https://github.com/user-attachments/assets/b3276e8a-307b-49fb-b97d-7b4ab2c965a5" />
-
 ### Switch Node
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/b3276e8a-307b-49fb-b97d-7b4ab2c965a5"
+    width="700"
+    alt="Switch Node Pin Configuration"
+  />
+  <br>
+  <em>Pin assignments and hardware connections for the Switch Node.</em>
+</p>
 
 | ESP32 Pin | Connects to | Purpose |
 |---|---|---|
@@ -196,9 +208,17 @@ All components are real hardware. Nothing is simulated.
 | VIN (5V) | Relay VCC | Supplies power to the relay module |
 | GND | Relay GND | Common ground connection |
 
-<img width="2000" height="1414" alt="LED 1 (pink) (13)" src="https://github.com/user-attachments/assets/e88f2ad8-34d9-43c8-9d9a-e997fcb4b971" />
-
 ### Light Sensor Node
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/e88f2ad8-34d9-43c8-9d9a-e997fcb4b971"
+    width="700"
+    alt="Light Sensor Node Pin Configuration"
+  />
+  <br>
+  <em>Pin assignments and hardware connections for the Light Sensor Node.</em>
+</p>
 
 | ESP32 Pin | Connects to | Purpose |
 |---|---|---|
@@ -243,15 +263,17 @@ All components are real hardware. Nothing is simulated.
 
 ### Gateway Web Interface
 
-The Gateway provides a web interface that allows users to manually turn the connected light ON or OFF. The webpage can be accessed using a computer or cellphone connected to the same Wi-Fi network.
-
-<img width="1919" height="995" alt="d426a33a-6af2-407f-af25-227e1887d525" src="https://github.com/user-attachments/assets/a7ec038e-7368-4ad2-8e6f-c0be18c878ef" />
+The Gateway provides a web interface that allows users to manually turn the connected light ON or OFF. Users can access the webpage through a computer or cellphone connected to the same Wi-Fi network.
 
 <p align="center">
-  <img src="images/gateway-web-interface.jpg" width="700" alt="Gateway web interface for manual light control">
+  <img
+    src="https://github.com/user-attachments/assets/a7ec038e-7368-4ad2-8e6f-c0be18c878ef"
+    width="700"
+    alt="Gateway Web Interface"
+  />
+  <br>
+  <em>Gateway web interface for manually controlling the connected light.</em>
 </p>
-<br>
-
 
 **Gateway Web Interface Address**
 
@@ -266,13 +288,10 @@ http://192.168.172.77
 ---
 ## Repository Structure
 
-The project is organized into separate directories for each ESP32 node to make the code easier to manage and maintain.
+The project is organized into separate directories for each ESP32 node to make the code easier to manage and maintain. Shared BLE Mesh and LED functionalities are placed in the `common/` directory, while each node has its own source files and unit tests.
 
 ```text
 BCA152_ESP32_SmartHome/
-│
-├── .pio/
-├── .vscode/
 │
 ├── common/
 │   ├── ble/
@@ -284,9 +303,6 @@ BCA152_ESP32_SmartHome/
 │       └── app_ledattn.h
 │
 ├── gateway/
-│   ├── .pio/
-│   ├── include/
-│   ├── lib/
 │   ├── src/
 │   │   ├── app_ble.c
 │   │   ├── app_ble.h
@@ -296,20 +312,20 @@ BCA152_ESP32_SmartHome/
 │   │   ├── app_web.h
 │   │   ├── CMakeLists.txt
 │   │   └── main.c
+│   │
 │   ├── test/
+│   │   ├── mocks/
+│   │   ├── test_ble/
+│   │   ├── test_led/
+│   │   ├── test_web/
+│   │   └── test_wifi/
+│   │
 │   ├── .gitignore
 │   ├── CMakeLists.txt
 │   ├── partitions.csv
-│   ├── platformio.ini
-│   ├── sdkconfig
-│   ├── sdkconfig.az-delivery-devkit-v4
-│   ├── sdkconfig.ci.bluedroid
-│   └── sdkconfig.defaults
+│   └── platformio.ini
 │
 ├── light_sensor/
-│   ├── .pio/
-│   ├── include/
-│   ├── lib/
 │   ├── src/
 │   │   ├── app_ble.c
 │   │   ├── app_ble.h
@@ -318,20 +334,17 @@ BCA152_ESP32_SmartHome/
 │   │   ├── CMakeLists.txt
 │   │   ├── component.mk
 │   │   └── main.c
+│   │
 │   ├── test/
+│   │   ├── mocks/
+│   │   ├── test_sensor/
+│   │   └── test_ble/
+│   │
 │   ├── .gitignore
 │   ├── CMakeLists.txt
-│   ├── platformio.ini
-│   ├── sdkconfig
-│   ├── sdkconfig.az-delivery-devkit-v4
-│   ├── sdkconfig.az-delivery-devkit-v4.old
-│   ├── sdkconfig.ci.bluedroid
-│   └── sdkconfig.defaults
+│   └── platformio.ini
 │
 ├── switch/
-│   ├── .pio/
-│   ├── include/
-│   ├── lib/
 │   ├── src/
 │   │   ├── app_ble.c
 │   │   ├── app_ble.h
@@ -339,15 +352,15 @@ BCA152_ESP32_SmartHome/
 │   │   ├── app_sw.h
 │   │   ├── CMakeLists.txt
 │   │   └── main.c
+│   │
 │   ├── test/
+│   │   ├── mocks/
+│   │   ├── test_ble/
+│   │   └── test_switch/
+│   │
 │   ├── .gitignore
 │   ├── CMakeLists.txt
-│   ├── platformio.ini
-│   ├── sdkconfig
-│   ├── sdkconfig.az-delivery-devkit-v4
-│   ├── sdkconfig.az-delivery-devkit-v4.old
-│   ├── sdkconfig.ci.bluedroid
-│   └── sdkconfig.defaults
+│   └── platformio.ini
 │
 ├── .gitignore
 ├── light_sensor.fzz
@@ -361,9 +374,11 @@ BCA152_ESP32_SmartHome/
 - **`switch/`** – Contains the firmware for the Switch ESP32, which receives BLE Mesh messages and controls the relay.
 - **`light_sensor/`** – Contains the firmware for the Light Sensor ESP32, which reads the LDR sensor and publishes its detected state.
 - **`common/`** – Contains shared BLE Mesh-related code used by the different nodes.
-- **`README.md`** – Contains the project documentation and instructions.
 
-## Development Environment
+---
+## Getting Started
+
+### Development Environment
 
 The project uses the following development tools:
 
@@ -385,10 +400,7 @@ Make sure the following tools are installed before starting the project:
 | Visual Studio Code | Code editor for the project. |
 | PlatformIO Extension | Provides the tools needed to build and upload ESP32 firmware. |
 | Git | Used for version control. |
-| ESP-IDF Toolchain | Must be installed and configured through PlatformIO.
-
----
-## Getting Started
+| ESP-IDF Toolchain | Must be installed and configured through PlatformIO. |
 
 ### 1. Clone the Repository
 
@@ -688,4 +700,7 @@ The system can be further improved through the following enhancements:
 - [Nordic Semiconductor nRF Mesh Documentation](https://docs.nordicsemi.com/)
 
 ### Acknowledgments
-We would like to acknowledge our instructor, Prof. Paul Rodolf Castor, and the learning resources that helped guide us in developing, configuring, testing, and understanding the ESP32 Smart Home BLE Mesh System as part of our BCA152 course.
+
+Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+AI assistance (Claude, by Anthropic, and ChatGPT, by OpenAI) was used for setup guidance, code review, troubleshooting, and documentation drafting. The hardware implementation, testing, and results are my own.
