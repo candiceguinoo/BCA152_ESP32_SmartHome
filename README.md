@@ -13,28 +13,6 @@
 </p>
 
 ---
-## 📑 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Features](#-features)
-- [Learning Objectives](#-learning-objectives)
-- [System Architecture](#️-system-architecture)
-- [BLE Mesh Architecture](#-ble-mesh-architecture)
-- [Hardware and Components](#-hardware-and-components)
-- [Pin Configuration](#pin-configuration)
-- [How the System Works](#how-the-system-works)
-- [Repository Structure](#repository-structure)
-- [Development Environment](#development-environment)
-- [Getting Started](#getting-started)
-- [BLE Mesh Provisioning and Configuration](#ble-mesh-provisioning-and-configuration)
-- [Unit Testing](#unit-testing)
-- [Functional Verification](#functional-verification)
-- [Engineering Decisions](#engineering-decisions)
-- [Limitations](#limitations)
-- [Future Improvements](#future-improvements)
-- [References and Acknowledgments](#references-and-acknowledgments)
-
----
 ## Project Overview
 
 This project demonstrates a distributed smart home system using BLE Mesh communication. Instead of relying on a single ESP32 to handle every operation, the system separates its functions into three nodes:
@@ -534,23 +512,77 @@ The three ESP32 nodes were provisioned and configured using the **nRF Mesh mobil
 ---
 ## 🧪 Unit Testing
 
-The following tests were performed to check whether each ESP32 node and the system's main functions work as expected.
+Unit testing is performed using **PlatformIO's native environment** to verify the main software components of each ESP32 node independently. Mock functions and headers are used to simulate ESP-IDF, BLE Mesh, and hardware dependencies, allowing the application code to be tested without requiring physical ESP32 hardware.
 
-| Test | Expected Result |
-|---|---|
-| Gateway starts | Gateway restores its BLE Mesh configuration. |
-| Switch starts | Switch restores its BLE Mesh configuration. |
-| Light Sensor starts | Light Sensor restores its BLE Mesh configuration. |
-| Light Sensor detects darkness | Sensor publishes ON. |
-| Switch receives ON | Relay activates. |
-| Light Sensor detects brightness | Sensor publishes OFF. |
-| Switch receives OFF | Relay deactivates. |
-| Gateway connects to Wi-Fi | Gateway receives an IP address. |
-| Gateway starts its web server | Webpage becomes accessible through the local network. |
-| Gateway webpage accessed through a cellphone | Webpage is accessible using a cellphone connected to the same Wi-Fi network. |
-| Gateway sends manual ON | Switch activates the relay. |
-| Gateway sends manual OFF | Switch deactivates the relay. |
-| ESP32 restarts | Saved BLE Mesh provisioning information is restored. |
+### 1. Gateway Unit Testing
+
+The Gateway unit tests cover BLE Mesh, LED, Web Server, and Wi-Fi functionalities.
+
+| Test Module | Test Cases | Result |
+|---|---:|---|
+| BLE Mesh | 8 | Passed |
+| LED | 4 | Passed |
+| Web Server | 11 | Passed |
+| Wi-Fi | 6 | Passed |
+| **Total** | **29** | **29 Passed** |
+
+### Running the Gateway Unit Tests
+
+```powershell
+cd gateway
+pio test -e native
+```
+#### Gateway Unit Test Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/13f7db4a-c335-4eff-b973-9f8a0fa27002" width="650" alt="Gateway unit test results showing 29 passed tests">
+</p>
+
+
+### 2. Light Sensor Unit Testing
+
+The Light Sensor unit tests cover sensor detection and BLE Mesh Server functionalities.
+
+| Test Module | Test Cases | Result |
+|---|---:|---|
+| Sensor | 6 | Passed |
+| BLE Mesh | 11 | Passed |
+| **Total** | **17** | **17 Passed** |
+
+#### Running the Light Sensor Unit Tests
+
+```powershell
+cd light_sensor
+pio test -e native
+```
+
+#### Light Sensor Unit Test Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0de94b35-852d-4545-b011-da87dab8ce1c" width="650" alt="Light Sensor unit test results showing 17 passed tests">
+</p>
+
+### 3. Switch Unit Testing
+
+The Switch unit tests cover BLE Mesh Client and Server, relay control, and hardware initialization.
+
+| Test Module | Test Cases | Result |
+|---|---:|---|
+| BLE | 14 | Passed |
+| Switch Hardware | 7 | Passed |
+| **Total** | **21** | **21 Passed** |
+
+#### Running the Switch Unit Tests
+
+```powershell
+cd switch
+pio test -e native
+```
+#### Switch Unit Test Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/66972998-52e8-4bde-ac70-94ea49b22c2b" width="650" alt="Switch unit test results showing 21 passed tests">
+</p>
 
 ---
 ## Functional Verification
