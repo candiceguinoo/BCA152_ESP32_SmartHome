@@ -510,7 +510,7 @@ The three ESP32 nodes were provisioned and configured using the **nRF Mesh mobil
 > **Note:** All nodes must share the same network and Application Key configuration for communication. Once provisioning settings are saved and persistent storage is working, nodes should restore their configuration after restarting without requiring re-provisioning.
 
 ---
-## 🧪 Unit Testing
+## Unit Testing
 
 Unit testing is performed using **PlatformIO's native environment** to verify the main software components of each ESP32 node independently. Mock functions and headers are used to simulate ESP-IDF, BLE Mesh, and hardware dependencies, allowing the application code to be tested without requiring physical ESP32 hardware.
 
@@ -582,6 +582,50 @@ pio test -e native
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/66972998-52e8-4bde-ac70-94ea49b22c2b" width="650" alt="Switch unit test results showing 21 passed tests">
+</p>
+
+---
+## Static Code Analysis
+
+Static code analysis is performed using **PlatformIO's Cppcheck** to check each ESP32 node for possible code issues.
+
+### 1. Gateway Static Code Analysis
+
+```powershell
+cd gateway
+pio check
+```
+#### Gateway Static Code Analysis Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e8de0df2-99d9-4cd7-9fd4-dbdc6ce42cc8" width="650" alt="Gateway static code analysis result">
+</p>
+
+### 2. Light Sensor Static Code Analysis
+
+```powershell
+cd light_sensor
+pio check
+```
+
+#### Light Sensor Static Code Analysis Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e70bcad3-cd22-4cd8-9fef-6a6b9f596cbb" width="650" alt="Light Sensor static code analysis result">
+</p>
+
+
+#### 3. Switch Static Code Analysis
+
+```powershell
+cd switch
+pio check
+```
+
+#### Switch Static Code Analysis Result
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/79039b61-db6a-4d79-828b-2534e10ba136" width="650" alt="Switch static code analysis result">
 </p>
 
 ---
